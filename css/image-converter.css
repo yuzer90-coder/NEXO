@@ -1,0 +1,262 @@
+
+.converter-container {
+    width: 84%;
+    max-width: 850px;
+    margin: 70px auto;
+}
+
+.converter-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.converter-heading .section-label {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.converter-heading h1 {
+    margin-top: 14px;
+    font-size: clamp(26px, 5vw, 36px);
+}
+
+.converter-heading p {
+    margin-top: 8px;
+    color: var(--subtext);
+    font-size: 13px;
+}
+
+.converter-panel {
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.upload-area {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+    border-color: var(--accent);
+    background: rgba(83,216,255,.05);
+}
+
+.upload-icon {
+    font-size: 38px;
+    color: var(--accent);
+}
+
+.upload-area strong {
+    font-size: 16px;
+}
+
+.upload-area span:not(.upload-icon) {
+    color: var(--subtext);
+    font-size: 13px;
+}
+
+.upload-area small {
+    color: var(--accent);
+    font-size: 11px;
+}
+
+.image-preview {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.preview-header,
+.image-info,
+.quality-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.preview-header {
+    margin-bottom: 15px;
+}
+
+.image-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    margin: auto;
+    object-fit: contain;
+}
+
+.image-info {
+    margin-top: 15px;
+    color: var(--subtext);
+    font-size: 12px;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+}
+
+.text-button {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--subtext);
+    background: transparent;
+    cursor: pointer;
+}
+
+.text-button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.converter-settings {
+    margin-top: 30px;
+    display: grid;
+    gap: 25px;
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.setting-group > label,
+.quality-label label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.setting-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+.setting-group select:focus {
+    border-color: var(--accent);
+}
+
+.quality-label span {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.setting-group input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: var(--subtext);
+    font-size: 11px;
+}
+
+.setting-group input[type="color"] {
+    width: 55px;
+    height: 35px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    cursor: pointer;
+}
+
+.converter-message {
+    min-height: 24px;
+    margin-top: 20px;
+    color: var(--accent);
+    font-size: 13px;
+    text-align: center;
+}
+
+.convert-button,
+.download-button {
+    width: 100%;
+    display: block;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.convert-button:hover,
+.download-button:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+}
+
+.convert-button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.download-button {
+    margin-top: 12px;
+    text-decoration: none;
+}
+
+.download-button[hidden],
+.image-preview[hidden] {
+    display: none;
+}
+
+.privacy-note {
+    margin-top: 25px;
+    color: var(--subtext);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .converter-container {
+        width: 90%;
+        margin: 45px auto;
+    }
+
+    .converter-panel {
+        padding: 22px 17px;
+    }
+
+    .upload-area {
+        min-height: 170px;
+    }
+
+    .image-preview {
+        padding: 13px;
+    }
+
+    .image-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

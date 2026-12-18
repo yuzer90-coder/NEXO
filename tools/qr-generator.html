@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="URLやテキストからQRコードを無料で生成できるツール。">
+    <title>QRコード生成 | NEXO</title>
+
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/qr-generator.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">N</span>
+            NEXO
+        </a>
+        <nav class="nav">
+            <a href="../index.html">ホーム</a>
+            <a href="../store.html">ストア</a>
+            <a href="../about.html">サイトについて</a>
+        </nav>
+    </header>
+
+    <main class="qr-container">
+        <div class="qr-heading">
+            <span class="section-label">QR CODE TOOLS</span>
+            <h1>QRコード生成ツール</h1>
+            <p>Generate your own QR code easily.</p>
+        </div>
+
+        <section class="qr-panel">
+            <div class="qr-input-group">
+                <label for="qrText">URL・テキスト</label>
+                <textarea id="qrText" placeholder="URLやテキストを入力してください。"></textarea>
+            </div>
+
+            <div class="qr-settings">
+                <div class="setting-group">
+                    <label for="qrSize">サイズ</label>
+                    <select id="qrSize">
+                        <option value="128">128 × 128</option>
+                        <option value="256" selected>256 × 256</option>
+                        <option value="512">512 × 512</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="qrColor">QRコードの色</label>
+                    <input type="color" id="qrColor" value="#000000">
+                </div>
+
+                <div class="setting-group">
+                    <label for="qrBackground">背景色</label>
+                    <input type="color" id="qrBackground" value="#ffffff">
+                </div>
+            </div>
+
+            <p class="qr-message" id="qrMessage" aria-live="polite"></p>
+
+            <button id="generateButton" class="generate-button">
+                QRコードを生成する
+            </button>
+
+            <div class="qr-result" id="qrResult" hidden>
+                <h2>生成結果</h2>
+                <div id="qrCode"></div>
+                <button id="downloadButton" class="download-button">
+                    PNGでダウンロード
+                </button>
+            </div>
+        </section>
+
+        <p class="privacy-note">
+            🔒 入力内容はブラウザ内で処理されます。
+        </p>
+    </main>
+
+    <footer class="footer">
+        <a href="../index.html" class="footer-logo">NEXO</a>
+        <p>Simple Tools, Better Workflow.</p>
+        <div class="footer-links">
+            <a href="../terms.html">利用規約</a>
+            <a href="../privacy.html">プライバシーポリシー</a>
+        </div>
+        <small>© 2026 NEXO. All Rights Reserved.</small>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="../js/qr-generator.js"></script>
+</body>
+</html>

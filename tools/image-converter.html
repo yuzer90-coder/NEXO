@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PNG・JPG・WebPを簡単に変換できる無料画像変換ツール。">
+    <title>画像変換 | NEXO</title>
+
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/image-converter.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">N</span>
+            NEXO
+        </a>
+
+        <nav class="nav">
+            <a href="../index.html">ホーム</a>
+            <a href="../store.html">ストア</a>
+            <a href="../about.html">サイトについて</a>
+        </nav>
+    </header>
+
+    <main class="converter-container">
+
+        <div class="converter-heading">
+            <span class="section-label">IMAGE TOOLS</span>
+            <h1>画像変換ツール</h1>
+            <p>Convert your images easily.</p>
+        </div>
+
+        <section class="converter-panel">
+
+            <label class="upload-area" id="uploadArea" for="imageInput">
+                <span class="upload-icon">↑</span>
+                <strong>画像を選択</strong>
+                <span>クリックまたはドラッグ＆ドロップ</span>
+                <small>PNG / JPG / WebP</small>
+            </label>
+
+            <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
+
+            <div class="image-preview" id="imagePreview" hidden>
+                <div class="preview-header">
+                    <strong>プレビュー</strong>
+                    <button id="removeButton" class="text-button">削除</button>
+                </div>
+
+                <img id="previewImage" alt="変換前の画像">
+
+                <div class="image-info">
+                    <span id="imageName"></span>
+                    <span id="imageSize"></span>
+                </div>
+            </div>
+
+            <div class="converter-settings">
+                <div class="setting-group">
+                    <label for="outputFormat">変換形式</label>
+                    <select id="outputFormat">
+                        <option value="image/png">PNG</option>
+                        <option value="image/jpeg">JPG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
+                </div>
+
+                <div class="setting-group" id="qualityGroup">
+                    <div class="quality-label">
+                        <label for="quality">画質</label>
+                        <span id="qualityValue">90%</span>
+                    </div>
+                    <input type="range" id="quality" min="10" max="100" value="90">
+                    <div class="range-labels">
+                        <span>低画質・小容量</span>
+                        <span>高画質・大容量</span>
+                    </div>
+                </div>
+
+                <div class="setting-group" id="backgroundGroup">
+                    <label for="backgroundColor">背景色（JPG変換時）</label>
+                    <input type="color" id="backgroundColor" value="#ffffff">
+                </div>
+            </div>
+
+            <p class="converter-message" id="message" aria-live="polite"></p>
+
+            <button id="convertButton" class="convert-button" disabled>
+                画像を変換する
+            </button>
+
+            <a id="downloadButton" class="download-button" hidden>
+                <span>↓</span> 変換した画像をダウンロード
+            </a>
+
+        </section>
+
+        <p class="privacy-note">
+            <span>🔒</span>
+            画像はブラウザ内で処理されます。外部サーバーには送信されません。
+        </p>
+
+    </main>
+
+    <footer class="footer">
+        <a href="../index.html" class="footer-logo">NEXO</a>
+        <p>Simple Tools, Better Workflow.</p>
+
+        <div class="footer-links">
+            <a href="../terms.html">利用規約</a>
+            <a href="../privacy.html">プライバシーポリシー</a>
+        </div>
+
+        <small>© 2026 NEXO. All Rights Reserved.</small>
+    </footer>
+
+    <script src="../js/image-converter.js"></script>
+</body>
+</html>
