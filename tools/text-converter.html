@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="大文字・小文字、全角・半角、ひらがな・カタカナなどを簡単に変換できる無料ツールです。">
+    <title>テキスト変換ツール｜NEXO</title>
+
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/tools.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEXO">
+    <meta property="og:title" content="NEXO｜便利な無料Webツール">
+    <meta property="og:description" content="文字数カウンターやJSON整形など、便利な無料Webツールを提供するサイトです。">
+    <meta property="og:image" content="公開後の画像URL">
+    <meta property="og:url" content="公開後のページURL">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="../js/text-converter.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">N</span>
+            <span>NEXO</span>
+        </a>
+
+        <nav class="nav">
+            <a href="../index.html">ホーム</a>
+            <a href="../store.html">ストア</a>
+            <a href="../about.html">サイトについて</a>
+        </nav>
+    </header>
+
+    <main class="tool-page">
+
+        <div class="tool-heading">
+            <span class="section-label">TEXT TOOL</span>
+            <h1>文字列変換</h1>
+            <p>文字列の変換や置換を簡単に行えます。</p>
+        </div>
+
+        <section class="tool-panel">
+
+            <div class="json-section">
+                <div class="input-heading">
+                    <label for="textInput">変換する文字列</label>
+                    <button id="clearButton" class="clear-button">
+                        クリア
+                    </button>
+                </div>
+
+                <textarea
+                    id="textInput"
+                    placeholder="ここに文字列を入力してください..."
+                ></textarea>
+            </div>
+
+            <div class="converter-options">
+
+                <div class="converter-group">
+                    <label for="convertType">変換方法</label>
+
+                    <select id="convertType">
+                        <option value="upper">大文字に変換</option>
+                        <option value="lower">小文字に変換</option>
+                        <option value="full">全角に変換</option>
+                        <option value="half">半角に変換</option>
+                        <option value="katakana">カタカナに変換</option>
+                        <option value="hiragana">ひらがなに変換</option>
+                        <option value="trim">前後の空白を削除</option>
+                        <option value="removeLine">改行を削除</option>
+                    </select>
+                </div>
+
+                <button id="convertButton" class="action-button">
+                    変換する →
+                </button>
+
+            </div>
+
+            <div class="replace-section">
+                <label>文字列の置換</label>
+
+                <div class="replace-inputs">
+                    <input
+                        type="text"
+                        id="searchText"
+                        placeholder="検索する文字"
+                    >
+
+                    <span>→</span>
+
+                    <input
+                        type="text"
+                        id="replaceText"
+                        placeholder="置き換える文字"
+                    >
+                </div>
+
+                <button id="replaceButton" class="action-button secondary">
+                    置換する
+                </button>
+            </div>
+
+            <div class="json-section">
+                <div class="input-heading">
+                    <label for="textOutput">変換結果</label>
+
+                    <button id="copyButton" class="clear-button">
+                        コピー
+                    </button>
+                </div>
+
+                <textarea
+                    id="textOutput"
+                    placeholder="ここに変換結果が表示されます..."
+                    readonly
+                ></textarea>
+            </div>
+
+            <p id="textStatus" class="json-status" aria-live="polite">
+                文字列を入力してください。
+            </p>
+
+        </section>
+
+        <a href="../index.html" class="back-link">
+            ← ツール一覧に戻る
+        </a>
+
+    </main>
+
+    <footer class="footer">
+        <a href="../index.html" class="footer-logo">NEXO</a>
+        <p>Simple tools, better workflow.</p>
+        <small>&copy; 2026 NEXO. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>

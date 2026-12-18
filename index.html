@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NEXOは、文字数カウンターやJSON整形、テキスト変換など、便利な無料Webツールを提供するサイトです。">
+    <title>NEXO｜便利な無料Webツール</title>
+
+    <link rel="icon" href="assets/icons/favicon.ico">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/home.css">
+    <script src="js/search.js" defer></script>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEXO">
+    <meta property="og:title" content="NEXO｜便利な無料Webツール">
+    <meta property="og:description" content="文字数カウンターやJSON整形など、便利な無料Webツールを提供するサイトです。">
+    <meta property="og:image" content="公開後の画像URL">
+    <meta property="og:url" content="公開後のページURL">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">N</span>
+            <span>NEXO</span>
+        </a>
+
+        <nav class="nav">
+            <a href="index.html" class="active">ホーム</a>
+            <a href="store.html">ストア</a>
+            <a href="about.html">サイトについて</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="hero-label">SIMPLE TOOLS, BETTER WORKFLOW</span>
+
+            <h1>
+                毎日の作業を、<br>
+                <span>もっと便利に。</span>
+            </h1>
+
+            <p>
+                NEXOは、日常やPC作業で役立つ<br>
+                シンプルなWebツールを提供します。
+            </p>
+
+            <a href="#tools" class="hero-button">
+                ツールを探す <span>→</span>
+            </a>
+        </section>
+
+        <section class="tools-section" id="tools">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">OUR TOOLS</span>
+                    <h2>便利なツール</h2>
+                </div>
+                <span class="tool-count">3 TOOLS</span>
+            </div>
+
+            <div class="tool-search">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="search"
+                    id="toolSearch"
+                    placeholder="ツールを検索..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <p class="search-result" id="searchResult" aria-live="polite"></p>
+
+            <div class="tool-grid">
+
+                <a href="tools/counter.html" class="tool-card"data-search="文字数 カウンター 文章 テキスト 文字">
+                    <div class="tool-icon">Aa</div>
+                    <h3>文字数カウンター</h3>
+                    <p>文章の文字数や単語数を簡単に確認できます。</p>
+                    <span class="tool-link">ツールを使う →</span>
+                </a>
+
+                <a href="tools/json.html" class="tool-card"data-search="JSON 整形 フォーマット データ">
+                    <div class="tool-icon">{ }</div>
+                    <h3>JSON整形</h3>
+                    <p>JSONデータを見やすく整形できます。</p>
+                    <span class="tool-link">ツールを使う →</span>
+                </a>
+
+                <a href="tools/text-converter.html" class="tool-card"data-search="文字列 変換 テキスト 大文字 小文字">
+                    <div class="tool-icon">⇄</div>
+                    <h3>文字列変換</h3>
+                    <p>文字列の変換や置換を簡単に行えます。</p>
+                    <span class="tool-link">ツールを使う →</span>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="footer-logo">NEXO</a>
+        <p>Simple tools, better workflow.</p>
+        <small>&copy; 2026 NEXO. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>

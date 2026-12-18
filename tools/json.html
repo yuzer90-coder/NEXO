@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JSONデータを見やすく整形したり、圧縮したりできる無料のJSON整形ツールです。">
+    <title>JSON整形ツール｜NEXO</title>
+
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/tools.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEXO">
+    <meta property="og:title" content="NEXO｜便利な無料Webツール">
+    <meta property="og:description" content="文字数カウンターやJSON整形など、便利な無料Webツールを提供するサイトです。">
+    <meta property="og:image" content="公開後の画像URL">
+    <meta property="og:url" content="公開後のページURL">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="../js/json.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">N</span>
+            <span>NEXO</span>
+        </a>
+
+        <nav class="nav">
+            <a href="../index.html">ホーム</a>
+            <a href="../store.html">ストア</a>
+            <a href="../about.html">サイトについて</a>
+        </nav>
+    </header>
+
+    <main class="tool-page">
+
+        <div class="tool-heading">
+            <span class="section-label">DEVELOPER TOOL</span>
+            <h1>JSON整形</h1>
+            <p>JSONデータを見やすく整形・圧縮できます。</p>
+        </div>
+
+        <section class="tool-panel">
+
+            <div class="json-section">
+
+                <div class="input-heading">
+                    <label for="jsonInput">JSON入力</label>
+                    <button id="clearButton" class="clear-button">クリア</button>
+                </div>
+
+                <textarea
+                    id="jsonInput"
+                    placeholder='{"name":"NEXO","version":1}'
+                    spellcheck="false"
+                ></textarea>
+
+            </div>
+
+            <div class="json-buttons">
+                <button id="formatButton" class="action-button">
+                    整形
+                </button>
+
+                <button id="compressButton" class="action-button secondary">
+                    圧縮
+                </button>
+            </div>
+
+            <div class="json-section">
+
+                <div class="input-heading">
+                    <label for="jsonOutput">変換結果</label>
+                    <button id="copyButton" class="clear-button">
+                        コピー
+                    </button>
+                </div>
+
+                <textarea
+                    id="jsonOutput"
+                    placeholder="ここに変換結果が表示されます..."
+                    readonly
+                ></textarea>
+
+            </div>
+
+            <p id="jsonStatus" class="json-status" aria-live="polite">
+                JSONを入力してください。
+            </p>
+
+        </section>
+
+        <a href="../index.html" class="back-link">
+            ← ツール一覧に戻る
+        </a>
+
+    </main>
+
+    <footer class="footer">
+        <a href="../index.html" class="footer-logo">NEXO</a>
+        <p>Simple tools, better workflow.</p>
+        <small>&copy; 2026 NEXO. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>

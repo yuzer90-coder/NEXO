@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="文章の文字数、空白を除いた文字数、行数、UTF-8のバイト数をリアルタイムで確認できる無料ツールです。">
+    <title>文字数カウンター｜NEXO</title>
+
+    <link rel="icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/tools.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEXO">
+    <meta property="og:title" content="NEXO｜便利な無料Webツール">
+    <meta property="og:description" content="文字数カウンターやJSON整形など、便利な無料Webツールを提供するサイトです。">
+    <meta property="og:image" content="公開後の画像URL">
+    <meta property="og:url" content="公開後のページURL">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="../js/counter.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">N</span>
+            <span>NEXO</span>
+        </a>
+
+        <nav class="nav">
+            <a href="../index.html">ホーム</a>
+            <a href="../store.html">ストア</a>
+            <a href="../about.html">サイトについて</a>
+        </nav>
+    </header>
+
+    <main class="tool-page">
+
+        <div class="tool-heading">
+            <span class="section-label">TEXT TOOL</span>
+            <h1>文字数カウンター</h1>
+            <p>文章の文字数や行数をリアルタイムで確認できます。</p>
+        </div>
+
+        <section class="tool-panel">
+
+            <div class="input-heading">
+                <label for="textInput">文章を入力</label>
+                <button id="clearButton" class="clear-button">
+                    クリア
+                </button>
+            </div>
+
+            <textarea
+                id="textInput"
+                placeholder="ここに文章を入力してください..."
+                spellcheck="false"
+            ></textarea>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>文字数（空白含む）</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>文字数（空白除く）</span>
+                    <strong id="noSpaceCount">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>行数</span>
+                    <strong id="lineCount">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>バイト数（UTF-8）</span>
+                    <strong id="byteCount">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <a href="../index.html" class="back-link">
+            ← ツール一覧に戻る
+        </a>
+
+    </main>
+
+    <footer class="footer">
+        <a href="../index.html" class="footer-logo">NEXO</a>
+        <p>Simple tools, better workflow.</p>
+        <small>&copy; 2026 NEXO. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>
