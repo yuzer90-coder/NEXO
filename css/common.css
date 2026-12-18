@@ -47,7 +47,7 @@ a {
 
 @media (max-width: 600px) {
     .header {
-        gap: 24px;
+        gap: 20px;
     }
 }
 
