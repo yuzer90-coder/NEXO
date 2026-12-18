@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://yuzer90-coder.github.io/NEXO/sitemap.xml
