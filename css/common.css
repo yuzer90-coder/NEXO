@@ -41,9 +41,14 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
     border-bottom: 1px solid var(--border);
     background: rgba(8, 15, 30, 0.9);
+}
+
+@media (max-width: 600px) {
+    .header {
+        gap: 24px;
+    }
 }
 
 .logo {
