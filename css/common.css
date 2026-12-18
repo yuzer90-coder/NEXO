@@ -45,12 +45,6 @@ a {
     background: rgba(8, 15, 30, 0.9);
 }
 
-@media (max-width: 600px) {
-    .header {
-        gap: 15px;
-    }
-}
-
 .logo {
     display: flex;
     align-items: center;
@@ -58,6 +52,13 @@ a {
     font-size: 23px;
     font-weight: 800;
     letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 4%;
+        gap: 16px;
+    }
 }
 
 .logo-icon {
