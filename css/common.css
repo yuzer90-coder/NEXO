@@ -115,7 +115,8 @@ a {
 
 .footer-links a {
     color: var(--subtext);
-    font-size: 12px;
+    font-size: 12px !important;
+    font-weight: 400;
     transition: .2s;
 }
 
