@@ -1,5 +1,0 @@
-cd C:\WebProjects\NEXO
-
-git add .
-git commit -m "Add new tools"
-git push
