@@ -66,12 +66,13 @@ a {
 
 @media (max-width: 600px) {
     .header {
-        transition: height 0.25s ease, padding 0.25s ease;
+        height: 76px;
+        transition: height 0.25s ease;
         padding: 0 4%;
         gap: 16px;
     }
 
-    .header.compact {
+        .header.compact {
         height: 56px;
     }
 
