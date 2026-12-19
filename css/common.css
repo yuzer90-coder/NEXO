@@ -54,6 +54,12 @@ a {
     letter-spacing: 2px;
 }
 
+.logo img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
 @media (max-width: 600px) {
     .header {
         padding: 0 4%;
