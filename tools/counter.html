@@ -10,7 +10,7 @@
     <link rel="icon" href="../assets/icons/favicon.ico">
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/tools.css">
-    <script src="js/main.js" defer></script>
+    <script src="../js/main.js" defer></script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="NEXO">
     <meta property="og:title" content="文字数カウンター｜無料で文字数・行数を確認｜NEXO">
@@ -43,13 +43,20 @@
             <p>文章の文字数や行数をリアルタイムで確認できます。</p>
         </div>
 
+        
         <section class="tool-panel">
 
             <div class="input-heading">
                 <label for="textInput">文章を入力</label>
-                <button id="clearButton" class="clear-button">
-                    クリア
-                </button>
+
+                <div class="input-actions">
+                    <button id="copyTextButton" class="clear-button">
+                        文章をコピー
+                    </button>
+                    <button id="clearButton" class="clear-button">
+                        クリア
+                    </button>
+                </div>
             </div>
 
             <textarea
@@ -58,31 +65,53 @@
                 spellcheck="false"
             ></textarea>
 
+            <div class="counter-options">
+                <label for="limitSelect">文字数制限</label>
+                <select id="limitSelect">
+                    <option value="0">制限なし</option>
+                    <option value="400">400文字</option>
+                    <option value="800">800文字</option>
+                    <option value="1000">1000文字</option>
+                    <option value="2000">2000文字</option>
+                </select>
+            </div>
+
+            <div id="limitStatus" class="limit-status">
+                文字数制限はありません
+            </div>
+
             <div class="stats-grid">
 
                 <div class="stat-card">
                     <span>文字数（空白含む）</span>
                     <strong id="totalCount">0</strong>
+                    <button class="copy-count" data-target="totalCount">コピー</button>
                 </div>
 
                 <div class="stat-card">
                     <span>文字数（空白除く）</span>
                     <strong id="noSpaceCount">0</strong>
+                    <button class="copy-count" data-target="noSpaceCount">コピー</button>
                 </div>
 
                 <div class="stat-card">
                     <span>行数</span>
                     <strong id="lineCount">0</strong>
+                    <button class="copy-count" data-target="lineCount">コピー</button>
                 </div>
 
                 <div class="stat-card">
                     <span>バイト数（UTF-8）</span>
                     <strong id="byteCount">0</strong>
+                    <button class="copy-count" data-target="byteCount">コピー</button>
                 </div>
 
             </div>
 
+            <p id="copyStatus" class="counter-status" aria-live="polite"></p>
+
         </section>
+
 
         <a href="../index.html" class="back-link">
             ← ツール一覧に戻る

@@ -234,6 +234,50 @@
     }
 }
 
+/* JSON Improvements */
+
+.input-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.json-info {
+    margin-top: 8px;
+    color: var(--subtext);
+    font-size: 11px;
+    text-align: right;
+}
+
+.json-buttons .action-button {
+    flex: 1;
+}
+
+#jsonInput,
+#jsonOutput {
+    tab-size: 4;
+}
+
+.json-status {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .input-actions {
+        gap: 5px;
+    }
+
+    .input-actions button {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .json-buttons .action-button {
+        flex: 1 1 100%;
+    }
+}
+
+
 /* Text Converter */
 
 .converter-options {
@@ -304,5 +348,85 @@
 
     .replace-inputs span {
         transform: rotate(90deg);
+    }
+}
+
+/* Character Counter Improvements */
+
+.input-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.counter-options {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.counter-options label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.counter-options select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #080F1E;
+    color: var(--text);
+    font-family: inherit;
+}
+
+.limit-status {
+    margin-top: 12px;
+    color: var(--subtext);
+    font-size: 13px;
+}
+
+.limit-status.warning {
+    color: #FBBF24;
+}
+
+.limit-status.error {
+    color: #F87171;
+}
+
+.copy-count {
+    align-self: flex-start;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.copy-count:hover {
+    border-color: var(--primary);
+}
+
+.counter-status {
+    min-height: 20px;
+    margin-top: 15px;
+    color: #4ADE80;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .input-actions {
+        gap: 5px;
+    }
+
+    .input-actions button {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .counter-options {
+        flex-wrap: wrap;
     }
 }

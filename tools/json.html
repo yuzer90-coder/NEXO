@@ -11,7 +11,7 @@
     <link rel="icon" href="../assets/icons/favicon.ico">
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/tools.css">
-    <script src="js/main.js" defer></script>
+    <script src="../js/main.js" defer></script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="NEXO">
     <meta property="og:title" content="JSON整形・フォーマットツール｜NEXO">
@@ -20,7 +20,6 @@
     <meta property="og:url" content="https://yuzer90-coder.github.io/NEXO/tools/json.html">
     <meta name="twitter:card" content="summary_large_image">
 
-    <script src="../js/json.js" defer></script>
 </head>
 <body>
 
@@ -51,7 +50,12 @@
 
                 <div class="input-heading">
                     <label for="jsonInput">JSON入力</label>
-                    <button id="clearButton" class="clear-button">クリア</button>
+
+                    <div class="input-actions">
+                        <button id="sampleButton" class="clear-button">サンプル</button>
+                        <button id="copyInputButton" class="clear-button">入力をコピー</button>
+                        <button id="clearButton" class="clear-button">クリア</button>
+                    </div>
                 </div>
 
                 <textarea
@@ -60,25 +64,26 @@
                     spellcheck="false"
                 ></textarea>
 
+                <div id="inputInfo" class="json-info">
+                    0文字 / 0行
+                </div>
+
             </div>
 
             <div class="json-buttons">
-                <button id="formatButton" class="action-button">
-                    整形
-                </button>
-
-                <button id="compressButton" class="action-button secondary">
-                    圧縮
-                </button>
+                <button id="formatButton" class="action-button">整形</button>
+                <button id="compressButton" class="action-button secondary">圧縮</button>
             </div>
 
             <div class="json-section">
 
                 <div class="input-heading">
                     <label for="jsonOutput">変換結果</label>
-                    <button id="copyButton" class="clear-button">
-                        コピー
-                    </button>
+
+                    <div class="input-actions">
+                        <button id="downloadButton" class="clear-button">ダウンロード</button>
+                        <button id="copyButton" class="clear-button">コピー</button>
+                    </div>
                 </div>
 
                 <textarea
@@ -86,6 +91,10 @@
                     placeholder="ここに変換結果が表示されます..."
                     readonly
                 ></textarea>
+
+                <div id="outputInfo" class="json-info">
+                    0文字 / 0行
+                </div>
 
             </div>
 
@@ -111,6 +120,7 @@
         <small>&copy; 2026 NEXO. All rights reserved.</small>
         
     </footer>
-
+    <script src="../js/json-parser.js" defer></script>
+    <script src="../js/json.js" defer></script>
 </body>
 </html>
