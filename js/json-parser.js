@@ -17,8 +17,92 @@ class JSONParser {
     }
 
     error(message, position = this.index) {
-        if (this.errors.length === 0) {
-            this.errors.push({ message, position });
+        if (this.errors.length >= 10) return;
+
+        const beforeError = this.source.slice(0, position);
+
+        const line = beforeError.split(/\r\n|\r|\n/).length;
+
+        const lastNewline = Math.max(
+            beforeError.lastIndexOf("\n"),
+            beforeError.lastIndexOf("\r")
+        );
+
+        const column = Array.from(
+            beforeError.slice(lastNewline + 1)
+        ).length + 1;
+
+        this.errors.push({
+            message,
+            position,
+            line,
+            column
+        });
+    }
+
+    recover(endChars = [",", "}", "]"], stopAtString = false) {
+        let objectDepth = 0;
+        let arrayDepth = 0;
+        let inString = false;
+        let escaped = false;
+
+        while (this.index < this.source.length) {
+            const char = this.current();
+
+            if (inString) {
+                if (escaped) {
+                    escaped = false;
+                } else if (char === "\\") {
+                    escaped = true;
+                } else if (char === '"') {
+                    inString = false;
+                }
+
+                this.index++;
+                continue;
+            }
+
+            if (char === '"') {
+                if (
+                    stopAtString &&
+                    objectDepth === 0 &&
+                    arrayDepth === 0
+                ) {
+                    return;
+                }
+
+                inString = true;
+                this.index++;
+                continue;
+            }
+
+            if (char === "{") {
+                objectDepth++;
+            } else if (char === "}") {
+                if (objectDepth > 0) {
+                    objectDepth--;
+                } else if (arrayDepth === 0 && endChars.includes(char)) {
+                    return;
+                }
+            } else if (char === "[") {
+                arrayDepth++;
+            } else if (char === "]") {
+                if (arrayDepth > 0) {
+                    arrayDepth--;
+                } else if (objectDepth === 0 && endChars.includes(char)) {
+                    return;
+                }
+            }
+
+            if (
+                objectDepth === 0 &&
+                arrayDepth === 0 &&
+                endChars.includes(char)
+            ) {
+                return;
+            }
+
+            this.index++;
         }
     }
 
@@ -75,32 +159,73 @@ class JSONParser {
             return;
         }
 
-        while (true) {
+        while (this.index < this.source.length && this.errors.length < 10) {
             this.skipWhitespace();
 
-            if (this.index >= this.source.length) {
-                this.error("オブジェクトを閉じる '}' がありません");
+            if (this.current() === "}") {
+                this.index++;
                 return;
             }
 
             if (this.current() !== '"') {
                 this.error("オブジェクトのキーは文字列である必要があります");
+
+                this.recover([",", "}"], true);
+                if (this.current() === '"') {
+                    continue;
+                }
+                if (this.current() === ",") {
+                    this.index++;
+                    continue;
+                }
+                if (this.current() === "}") {
+                    this.index++;
+                    return;
+                }
                 return;
             }
 
+            const errorCount = this.errors.length;
             this.parseString();
-            if (this.errors.length > 0) return;
+
+            if (this.errors.length > errorCount) return;
 
             this.skipWhitespace();
 
             if (this.current() !== ":") {
                 this.error("コロン ':' が必要です");
+
+                this.recover([",", "}"], true);
+                if (this.current() === ",") {
+                    this.index++;
+                    continue;
+                }
+                if (this.current() === '"') {
+                    continue;
+                }
                 return;
             }
 
             this.index++;
+
+            const valueErrorCount = this.errors.length;
             this.parseValue();
-            if (this.errors.length > 0) return;
+
+            if (this.errors.length > valueErrorCount) {
+                this.recover([",", "}"]);
+
+                if (this.current() === ",") {
+                    this.index++;
+                    continue;
+                }
+
+                if (this.current() === "}") {
+                    this.index++;
+                    return;
+                }
+
+                return;
+            }
 
             this.skipWhitespace();
 
@@ -109,24 +234,38 @@ class JSONParser {
                 return;
             }
 
-            if (this.index >= this.source.length) {
-                this.error("オブジェクトを閉じる '}' がありません");
-                return;
+            if (this.current() === ",") {
+                const commaPosition = this.index;
+                this.index++;
+                this.skipWhitespace();
+
+                if (this.current() === "}") {
+                    this.error("最後の要素の後に余分なカンマがあります", commaPosition);
+                    return;
+                }
+
+                continue;
             }
 
-            if (this.current() !== ",") {
-                this.error("カンマ ',' または '}' が必要です");
-                return;
+            this.error("カンマ ',' または '}' が必要です");
+
+            this.recover([",", "}"], true);
+            if (this.current() === '"') {
+                continue;
             }
-
-            const commaPosition = this.index;
-            this.index++;
-            this.skipWhitespace();
-
+            if (this.current() === ",") {
+                this.index++;
+                continue;
+            }
             if (this.current() === "}") {
-                this.error("最後の要素の後に余分なカンマがあります", commaPosition);
+                this.index++;
                 return;
             }
+            return;
+        }
+
+        if (this.errors.length < 10) {
+            this.error("オブジェクトを閉じる '}' がありません");
         }
     }
 
@@ -139,15 +278,52 @@ class JSONParser {
             return;
         }
 
-        while (true) {
+        while (this.index < this.source.length && this.errors.length < 10) {
+            const errorCount = this.errors.length;
+
             this.parseValue();
-            if (this.errors.length > 0) return;
+
+            if (this.errors.length > errorCount) {
+                this.recover([",", "]"]);
+
+                if (this.current() === ",") {
+                    this.index++;
+                    continue;
+                }
+
+                if (this.current() === "]") {
+                    this.index++;
+                    return;
+                }
+
+                if (this.current() === '"') {
+                    continue;
+                }
+
+                return;
+            }
 
             this.skipWhitespace();
 
             if (this.current() === "]") {
                 this.index++;
                 return;
+            }
+
+            if (this.current() === ",") {
+                const commaPosition = this.index;
+                this.index++;
+                this.skipWhitespace();
+
+                if (this.current() === "]") {
+                    this.error(
+                        "最後の要素の後に余分なカンマがあります",
+                        commaPosition
+                    );
+                    return;
+                }
+
+                continue;
             }
 
             if (this.current() === "}") {
@@ -160,19 +336,29 @@ class JSONParser {
                 return;
             }
 
-            if (this.current() !== ",") {
-                this.error("カンマ ',' または ']' が必要です");
-                return;
-            }
+            this.error("カンマ ',' または ']' が必要です");
 
-            const commaPosition = this.index;
-            this.index++;
-            this.skipWhitespace();
+            this.recover([",", "]"]);
+
+            if (this.current() === ",") {
+                this.index++;
+                continue;
+            }
 
             if (this.current() === "]") {
-                this.error("最後の要素の後に余分なカンマがあります", commaPosition);
+                this.index++;
                 return;
             }
+
+            if (this.current() === '"') {
+                continue;
+            }
+
+            return;
+        }
+
+        if (this.errors.length < 10) {
+            this.error("配列を閉じる ']' がありません");
         }
     }
 
@@ -219,6 +405,24 @@ class JSONParser {
 
             if (char < " ") {
                 this.error("文字列に制御文字を含めることはできません");
+                this.index++;
+
+                while (this.index < this.source.length) {
+                    const current = this.current();
+
+                    if (current === '"') {
+                        this.index++;
+                        return;
+                    }
+
+                    if (current === "\\") {
+                        this.index += 2;
+                        continue;
+                    }
+
+                    this.index++;
+                }
+
                 return;
             }
 
@@ -272,3 +476,22 @@ class JSONParser {
             char <= "9";
     }
 }
+const testJSON = `{
+    "name": "NEXO",
+    "version": 1
+    "tools": [
+        "counter"
+        "json",
+        "image"
+    ],
+    "settings": {
+        "theme": "dark"
+        "enabled": true
+    }
+}`;
+
+const parser = new JSONParser(testJSON);
+const errors = parser.parse();
+
+console.log("エラー数:", errors.length);
+console.table(errors);

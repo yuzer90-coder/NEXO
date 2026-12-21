@@ -430,3 +430,88 @@
         flex-wrap: wrap;
     }
 }
+/* JSON Error Display */
+
+.json-status {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+/* JSON Error List */
+
+.json-error-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px; /* 6px → 1px */
+    margin-top: 8px;
+}
+
+.json-error-item {
+    padding: 1px 8px; /* 5px → 1px */
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #F87171;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.json-error-item:hover {
+    background: rgba(248, 113, 113, 0.1);
+}
+.replace-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 15px 0;
+}
+
+.replace-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.replace-checkbox input {
+    accent-color: var(--primary);
+}
+.text-count {
+    margin-top: 6px;
+    color: var(--subtext);
+    font-size: 13px;
+    text-align: right;
+}
+
+.text-transfer-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.text-transfer-buttons button {
+    flex: 1;
+}
+
+@media (max-width: 600px) {
+    .text-transfer-buttons {
+        flex-direction: column;
+    }
+}
+/* Text Converter Buttons */
+
+.input-heading .json-buttons {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 0;
+}
+
+.input-heading .json-buttons .action-button {
+    flex: none;
+    white-space: nowrap;
+    padding: 8px 14px;
+}

@@ -58,6 +58,7 @@
                     id="textInput"
                     placeholder="ここに文字列を入力してください..."
                 ></textarea>
+                <p id="inputCount" class="text-count">0文字</p>
             </div>
 
             <div class="converter-options">
@@ -83,6 +84,7 @@
 
             </div>
 
+            
             <div class="replace-section">
                 <label>文字列の置換</label>
 
@@ -102,18 +104,50 @@
                     >
                 </div>
 
+                <div class="replace-options">
+                    <div class="converter-group">
+                        <label for="replaceMode">置換範囲</label>
+                        <select id="replaceMode">
+                            <option value="all">すべて置換</option>
+                            <option value="first">最初の1件だけ</option>
+                        </select>
+                    </div>
+
+                    <label class="replace-checkbox">
+                        <input type="checkbox" id="ignoreCase">
+                        大文字・小文字を区別しない
+                    </label>
+                </div>
+
                 <button id="replaceButton" class="action-button secondary">
                     置換する
                 </button>
             </div>
 
+            <div class="text-transfer-buttons">
+                <button id="outputToInputButton" class="action-button secondary">
+                    結果を入力に戻す ↑
+                </button>
+
+                <button id="swapButton" class="action-button secondary">
+                    入力と結果を入れ替える ⇅
+                </button>
+            </div>
+
+
             <div class="json-section">
                 <div class="input-heading">
                     <label for="textOutput">変換結果</label>
+                    <div class="json-buttons">
+                        <button id="copyButton" class="action-button secondary">
+                            コピー
+                        </button>
 
-                    <button id="copyButton" class="clear-button">
-                        コピー
-                    </button>
+                        <button id="downloadButton" class="action-button secondary">
+                            TXTダウンロード
+                        </button>
+                    </div>
+
                 </div>
 
                 <textarea
@@ -121,6 +155,7 @@
                     placeholder="ここに変換結果が表示されます..."
                     readonly
                 ></textarea>
+                <p id="outputCount" class="text-count">0文字</p>
             </div>
 
             <p id="textStatus" class="json-status" aria-live="polite">

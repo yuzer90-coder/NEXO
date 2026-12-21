@@ -51,6 +51,7 @@
                 <span>クリックまたはドラッグ＆ドロップ</span>
                 <small>PNG / JPG / WebP</small>
             </label>
+            <p id="loadingStatus" class="loading-status" aria-live="polite"></p>
 
             <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
 
@@ -60,11 +61,33 @@
                     <button id="removeButton" class="text-button">削除</button>
                 </div>
 
-                <img id="previewImage" alt="変換前の画像">
+                <div class="resize-preview" id="resizePreview">
+                    <img id="previewImage" alt="元画像">
+
+                    <div class="crop-overlay" id="cropOverlay">
+                            <div class="crop-shade crop-shade-top"></div>
+                            <div class="crop-shade crop-shade-bottom"></div>
+                            <div class="crop-shade crop-shade-left"></div>
+                            <div class="crop-shade crop-shade-right"></div>
+                    </div>
+
+                    <div class="resize-frame" id="resizeFrame">
+                        <div class="resize-handle edge-top" data-handle="top"></div>
+                        <div class="resize-handle edge-bottom" data-handle="bottom"></div>
+                        <div class="resize-handle edge-left" data-handle="left"></div>
+                        <div class="resize-handle edge-right" data-handle="right"></div>
+
+                        <div class="resize-handle corner-top-left" data-handle="top-left"></div>
+                        <div class="resize-handle corner-top-right" data-handle="top-right"></div>
+                        <div class="resize-handle corner-bottom-left" data-handle="bottom-left"></div>
+                        <div class="resize-handle corner-bottom-right" data-handle="bottom-right"></div>
+                    </div>
+                </div>
 
                 <div class="image-info">
                     <span id="imageName"></span>
                     <span id="imageSize"></span>
+                    <span id="imageDimensions"></span>
                 </div>
             </div>
 
@@ -94,6 +117,32 @@
                     <label for="backgroundColor">背景色（JPG変換時）</label>
                     <input type="color" id="backgroundColor" value="#ffffff">
                 </div>
+
+                <div class="setting-group resize-group">
+                    <label>画像サイズ（px）</label>
+
+                    <div class="resize-inputs">
+                        <div>
+                            <label for="resizeWidth">幅</label>
+                            <input type="number" id="resizeWidth" min="1" step="1">
+                        </div>
+
+                        <span>×</span>
+
+                        <div>
+                            <label for="resizeHeight">高さ</label>
+                            <input type="number" id="resizeHeight" min="1" step="1">
+                        </div>
+                    </div>
+
+                    <label class="ratio-checkbox">
+                        <input type="checkbox" id="keepRatio" checked>
+                        縦横比を維持する
+                    </label>
+                    <button type="button" id="resetSizeButton" class="text-button">
+                        元のサイズに戻す
+                    </button>
+                </div>
             </div>
 
             <p class="converter-message" id="message" aria-live="polite"></p>
@@ -105,6 +154,30 @@
             <a id="downloadButton" class="download-button" hidden>
                 <span>↓</span> 変換した画像をダウンロード
             </a>
+
+            <div id="resultInfo" class="result-info" hidden>
+                <div>
+                    <span>変換後のサイズ</span>
+                    <strong id="resultDimensions"></strong>
+                </div>
+
+                <div>
+                    <span>変換後の容量</span>
+                    <strong id="resultSize"></strong>
+                </div>
+
+                <div>
+                    <span>容量の変化</span>
+                    <strong id="sizeDifference"></strong>
+                </div>
+            </div>
+            <div id="resultPreview" class="result-preview" hidden>
+                <div class="preview-header">
+                    <strong>変換後のプレビュー</strong>
+                </div>
+
+                <img id="resultPreviewImage" alt="変換後の画像">
+            </div>
 
         </section>
 

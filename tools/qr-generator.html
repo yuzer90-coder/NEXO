@@ -43,8 +43,17 @@
 
         <section class="qr-panel">
             <div class="qr-input-group">
-                <label for="qrText">URL・テキスト</label>
-                <textarea id="qrText" placeholder="URLやテキストを入力してください。"></textarea>
+                <div class="qr-mode">
+                    <button type="button" class="qr-mode-button active" data-mode="text">
+                        テキスト
+                    </button>
+                    <button type="button" class="qr-mode-button" data-mode="url">
+                        URL
+                    </button>
+                </div>
+
+                <label for="qrText" id="qrInputLabel">テキスト</label>
+                <textarea id="qrText" placeholder="テキストを入力してください。"></textarea>
             </div>
 
             <div class="qr-settings">
@@ -69,6 +78,8 @@
             </div>
 
             <p class="qr-message" id="qrMessage" aria-live="polite"></p>
+
+            <p class="qr-capacity-status" id="qrCapacityStatus" aria-live="polite">入力待ち</p>
 
             <button id="generateButton" class="generate-button">
                 QRコードを生成する
@@ -98,7 +109,8 @@
         <small>© 2026 NEXO. All Rights Reserved.</small>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode_UTF8.js"></script>
     <script src="../js/qr-generator.js"></script>
 </body>
 </html>

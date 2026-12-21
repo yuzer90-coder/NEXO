@@ -37,7 +37,7 @@ function updateInfo() {
 
 // JSON変換
 function convertJSON(mode) {
-    const input = jsonInput.value.trim();
+    const input = jsonInput.value;
 
     if (!input) {
         jsonOutput.value = "";
@@ -51,26 +51,39 @@ function convertJSON(mode) {
     const errors = parser.parse();
 
     if (errors.length > 0) {
-        const error = errors[0];
-        const position = error.position;
-
-        const beforeError = input.slice(0, position);
-        const line = beforeError.split(/\r\n|\r|\n/).length;
-        const lastNewline = Math.max(
-            beforeError.lastIndexOf("\n"),
-            beforeError.lastIndexOf("\r")
-        );
-        const column = Array.from(
-            beforeError.slice(lastNewline + 1)
-        ).length + 1;
-
         jsonOutput.value = "";
         updateInfo();
 
-        showStatus(
-            `JSONエラー: ${error.message}（${line}行 ${column}列）`,
-            "error"
-        );
+        // エラー一覧を作成
+        const errorMessages = errors.map((error, index) => {
+            return `${index + 1}. ${error.message}（${error.line}行 ${error.column}列）`;
+        });
+
+        jsonStatus.innerHTML = `
+            <div>JSONエラー: ${errors.length}件</div>
+            <div class="json-error-list">
+                ${errors.map((error, index) => `
+                    <button
+                        type="button"
+                        class="json-error-item"
+                        data-position="${error.position}"
+                    >${index + 1}. ${error.message}（${error.line}行 ${error.column}列）</button>
+                `).join("")}
+            </div>
+        `;
+
+        jsonStatus.querySelectorAll(".json-error-item").forEach((item) => {
+            item.addEventListener("click", () => {
+                const position = Number(item.dataset.position);
+
+                console.log("クリック位置:", position);
+
+                jsonInput.focus();
+                jsonInput.setSelectionRange(position, position + 1);
+            });
+        });
+
+        jsonStatus.className = "json-status error";
 
         return;
     }
